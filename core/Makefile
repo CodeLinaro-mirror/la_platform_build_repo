@@ -3639,7 +3639,27 @@ endef
 
 # MM Display modules
 define ES_MOD_ORDER_DI
+qmi_helpers
+pdr_interface
+pmic_glink
 
+qseecom_proxy
+wcd_usbss_i2c
+fsa4480-i2c
+panel_event_notifier
+
+repeater
+repeater-qti-pmic-eusb2
+phy-msm-snps-eusb2
+
+drm_display_helper
+altmode-glink
+gh_irq_lend
+llcc-qcom
+msm_ext_display
+sync_fence
+pwm-qti-lpg
+msm_drm
 endef
 
 # MM End modules
