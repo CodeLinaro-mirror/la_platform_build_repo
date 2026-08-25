@@ -3669,6 +3669,7 @@ endef
 
 # MM AIS modules
 define ES_MOD_ORDER_AIS
+pinctrl-spmi-gpio
 qseecom_proxy
 gh_arm_drv
 gh_msgq
@@ -3697,6 +3698,9 @@ rproc_qcom_common
 qmi_helpers
 pdr_interface
 pmic_glink
+pmic-glink-debug
+spmi-pmic-arb-debug
+spmi-pmic-arb
 panel_event_notifier
 qti_battery_charger
 leds-qti-flash
@@ -3706,16 +3710,27 @@ crm
 proxy-consumer
 debug-regulator
 gdsc-regulator
+stub-regulator
+rpmh-regulator
+qcom_pm8008-regulator
+qti-fixed-regulator
+qpnp-amoled-regulator
+qpnp-lcdb-regulator
 clk-qcom
 qcom_va_minidump
 qcom_iommu_util
 mdt_loader
 socinfo
 camcc-volcano
+camcc-pineapple
+camcc-cliffs
 msm_gpi
 cmd-db
+clk-rpmh
 qcom_rpmh
+fsa4480-i2c
 i2c-msm-geni
+qcom-i2c-pmic
 camera
 endef
 
