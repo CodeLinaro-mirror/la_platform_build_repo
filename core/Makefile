@@ -3849,7 +3849,10 @@ rproc_qcom_common
 qcom_ramdump
 frpc-adsprpc
 cnss_utils
+pinctrl-spmi-gpio
+bam_dma
 slimbus
+slim-qcom-ngd-ctrl
 btfmcodec
 btpower
 bt_fm_swr
