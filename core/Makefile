@@ -3668,19 +3668,21 @@ endef
 
 # MM Display modules
 define ES_MOD_ORDER_DI
+redriver
+dwc3-msm
+ucsi_glink
+smcinvoke_dlkm
+hdcp_qseecom_dlkm
 qmi_helpers
 pdr_interface
 pmic_glink
-
 qseecom_proxy
 wcd_usbss_i2c
 fsa4480-i2c
 panel_event_notifier
-
 repeater
 repeater-qti-pmic-eusb2
 phy-msm-snps-eusb2
-
 drm_display_helper
 altmode-glink
 gh_irq_lend
@@ -3694,12 +3696,53 @@ endef
 # MM End modules
 # This modules should load after display ready
 define ES_MOD_ORDER_END
-
+adsp_sleepmon
+qcom_spss
+smp2p_sleepstate
+msm-mmrm
+qcom_pil_info
+qcom_glink_spss
+qcom_sysmon
+qcom_q6v5
+qcom_q6v5_pas
+smp2p
+slimbus
+qrtr-smd
+bam_dma
+slim-qcom-ngd-ctrl
+audpkt_ion_dlkm
+q6_dlkm
+qcom_ramdump
+snd_event_dlkm
+stub_dlkm
+cnss_utils
+hdmi_dlkm
+btpower
+q6_pdr_dlkm
+q6_notifier_dlkm
+gpr_dlkm
+spf_core_dlkm
+adsp_loader_dlkm
+audio_pkt_dlkm
+pinctrl-spmi-gpio
+qcom_glink
+qcom_smd
+qcom_glink_smem
+rproc_qcom_common
+qmi_helpers
+pdr_interface
+msm_ext_display
+panel_event_notifier
+smmu_proxy_dlkm
+qti_battery_charger
+msm_sysstats
+msm_performance
+coresight
+msm_hw_fence
 endef
 
 # MM AIS modules
 define ES_MOD_ORDER_AIS
-pinctrl-spmi-gpio
 qseecom_proxy
 gh_arm_drv
 gh_msgq
@@ -3714,25 +3757,16 @@ mem_buf_dev
 smcinvoke_dlkm
 msm_dma_iommu_mapping
 qcom_dma_heaps
-smmu_proxy_dlkm
 qcom_hwspinlock
 smem
 debug_symbol
 minidump
 qcom_ipc_logging
-qcom_glink
-qcom_glink_smem
 qcom_aoss
-qcom_smd
-rproc_qcom_common
-qmi_helpers
-pdr_interface
 pmic_glink
 pmic-glink-debug
 spmi-pmic-arb-debug
 spmi-pmic-arb
-panel_event_notifier
-qti_battery_charger
 leds-qti-flash
 llcc-qcom
 qcom-spmi-wled
@@ -3774,19 +3808,15 @@ qcom_scmi_client
 qcom_scmi_vendor
 qcom-scm
 gh_cpusys_vm_mem_access
-msm_hw_fence
-coresight
 qcom-cpufreq-hw
 sched-walt
 qcom_llcc_pmu
 qcom-pmu-lib
-msm_performance
 secure_buffer
 gh_mem_notifier
 mem_buf_dev
 msm_dma_iommu_mapping
 qcom_dma_heaps
-msm_sysstats
 llcc-qcom
 qcom_hwspinlock
 smem
@@ -3809,6 +3839,7 @@ mdt_loader
 socinfo
 gpucc-volcano
 gpucc-cliffs
+msm_gpi
 i2c-msm-geni
 gpu_dump_skip_cdev
 msm_kgsl
@@ -3844,29 +3875,16 @@ endef
 
 #Early Audio APP modules
 define ES_MOD_ORDER_R_AU
-q6_notifier_dlkm
-spf_core_dlkm
-audpkt_ion_dlkm
-gpr_dlkm
-audio_pkt_dlkm
-q6_dlkm
-adsp_loader_dlkm
 audio_prm_dlkm
-pdr_interface
-qmi_helpers
-q6_pdr_dlkm
 pinctrl_lpi_dlkm
 swr_dlkm
 swr_ctrl_dlkm
-snd_event_dlkm
 wcd_core_dlkm
 mbhc_dlkm
 wcd9xxx_dlkm
-stub_dlkm
 lpass_bt_swr_dlkm
 machine_dlkm
 swr_haptics_dlkm
-hdmi_dlkm
 lpass_cdc_wsa2_macro_dlkm
 lpass_cdc_wsa_macro_dlkm
 lpass_cdc_va_macro_dlkm
@@ -3885,21 +3903,8 @@ swr_dmic_dlkm
 wcd939x_dlkm
 wcd939x_slave_dlkm
 sdca_registers_dlkm
-smp2p
-qrtr-smd
-qcom_glink
-qcom_glink_smem
-qcom_smd
-rproc_qcom_common
-qcom_ramdump
 frpc-adsprpc
-cnss_utils
-pinctrl-spmi-gpio
-bam_dma
-slimbus
-slim-qcom-ngd-ctrl
 btfmcodec
-btpower
 bt_fm_swr
 bt_fm_slim
 endef
@@ -3968,6 +3973,7 @@ $(INTERNAL_VENDOR_RAMDISK_UPDATE): $(INSTALLED_SYSTEMIMAGE_TARGET) $(INSTALLED_V
 $(INTERNAL_VENDOR_RAMDISK_UPDATE): $(INTERNAL_VENDOR_RAMDISK_FRAGMENT_TARGETS) $(INTERNAL_VENDOR_BOOTCONFIG_TARGET)
 $(INTERNAL_VENDOR_RAMDISK_UPDATE): $(AVBTOOL) $(BOARD_AVB_VENDOR_BOOTIMAGE_KEY_PATH)
 $(INTERNAL_VENDOR_RAMDISK_UPDATE): $(ES_NONE_LIB_DEPS) $(ES_LIB_DEPS) $(ES_EGL_LIB_DEPS) $(ES_KO_DEPS)
+	mkdir -p $(TARGET_VENDOR_RAMDISK_OUT)/vendor; \
 	mkdir -p $(TARGET_VENDOR_RAMDISK_OUT)/vendor_early_services/vendor/lxc-data/; \
 	echo "@@@@@@@@@@@ Start modules file process @@@@@@@@@@@" ;\
 	if ! grep -Fxq 'boot_stats' $(TARGET_VENDOR_RAMDISK_OUT)/lib/modules/modules.load; then echo boot_stats >> $(TARGET_VENDOR_RAMDISK_OUT)/lib/modules/modules.load; fi; \
