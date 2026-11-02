@@ -469,6 +469,7 @@ function _lunch_meat()
     export PLATFORM_VERSION=$(_get_build_var_cached PLATFORM_VERSION)
 
     export TARGET_RELEASE=$release
+    export BOARD_SHIPPING_API_LEVEL=$(_get_build_var_cached BOARD_SHIPPING_API_LEVEL)
     # Note this is the string "release", not the value of the variable.
 
     export CUSTOM_PATCHES_MODE=$(get_build_var CUSTOM_PATCHES_MODE)
