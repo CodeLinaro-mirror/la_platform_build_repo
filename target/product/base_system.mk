@@ -308,6 +308,13 @@ PRODUCT_PACKAGES += \
     wm \
 # LINT.ThenChange(/target/product/generic/Android.bp)
 
+ifneq ($(TARGET_IS_QLMD), true)
+PRODUCT_PACKAGES += \
+    com.android.neuralnetworks \
+    CtsShimPrebuilt \
+    CtsShimPrivPrebuilt
+endif
+
 ifeq ($(RELEASE_CROSS_DEVICE_SYNC),true)
   PRODUCT_PACKAGES += \
         CrossDeviceSync

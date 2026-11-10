@@ -62,8 +62,7 @@ PRODUCT_PACKAGES += \
     SharedStorageBackup \
     Traceur \
     UserDictionaryProvider \
-    VpnDialogs \
-    vr \
+    VpnDialogs
 
 ifeq ($(RELEASE_ACONFIG_INCLUDE_CONTACTS_PICKER_APP),true)
   PRODUCT_PACKAGES += ContactsPicker
@@ -88,8 +87,10 @@ $(call soong_config_set,vdm,virtual_camera_service_enabled,$(if $(RELEASE_PACKAG
 
 ifneq ($(TARGET_NO_TELEPHONY), true)
 ifneq ($(TARGET_IS_QLMD), true)
+ifneq ($(TARGET_TELEPHONY_DATA_ONLY), true)
 PRODUCT_PACKAGES += \
   MmsService
+endif #TARGET_TELEPHONY_DATA_ONLY
 endif #TARGET_IS_QLMD
 PRODUCT_PACKAGES += \
   TeleService

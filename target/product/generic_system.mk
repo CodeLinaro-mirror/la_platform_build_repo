@@ -34,9 +34,11 @@ PRODUCT_PACKAGES += \
 
 ifneq ($(TARGET_NO_TELEPHONY), true)
 ifneq ($(TARGET_IS_QLMD), true)
+ifneq ($(TARGET_TELEPHONY_DATA_ONLY), true)
 PRODUCT_PACKAGES += \
     preinstalled-packages-platform-generic-system.xml \
     Stk
+endif #TARGET_TELEPHONY_DATA_ONLY
 endif #TARGET_IS_QLMD
 endif #TARGET_NO_TELEPHONY
 
