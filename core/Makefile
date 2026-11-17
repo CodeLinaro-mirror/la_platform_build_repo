@@ -537,16 +537,6 @@ ifneq ($(BUILDING_VENDOR_BOOT_IMAGE),true)
   BOARD_GENERIC_RAMDISK_KERNEL_MODULES_LOAD += $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD)
 endif
 
-# Allow boards to exclude specific modules from the recovery load list without
-# affecting the normal-boot load list. Set BOARD_VENDOR_RAMDISK_RECOVERY_EXCLUDE_MODULES
-# to a list of bare .ko filenames (no path) in BoardConfig.mk.
-ifneq ($(BOARD_VENDOR_RAMDISK_RECOVERY_EXCLUDE_MODULES),)
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := \
-    $(foreach _m,$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD),\
-        $(if $(filter $(notdir $(_m)),$(BOARD_VENDOR_RAMDISK_RECOVERY_EXCLUDE_MODULES)),,\
-        $(_m)))
-endif
-
 ifeq ($(BOARD_GENERIC_RAMDISK_KERNEL_MODULES_LOAD),)
   BOARD_GENERIC_RAMDISK_KERNEL_MODULES_LOAD := $(BOARD_GENERIC_RAMDISK_KERNEL_MODULES)
 endif
